@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antique Auction Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Antique Auction</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#listing">Antiques</a>
+        <a href="#valuation">Valuation</a>
+        <a href="#bidding">Bidding</a>
+        <a href="#collector">Collector</a>
+        <a href="#seller">Seller</a>
+        <a href="#about">About</a>
+        <a href="#login">Login</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section class="hero" id="home">
+    <h2>Discover Timeless Treasures</h2>
+    <p>Explore rare antiques and vintage collections.</p>
+    <a href="#listing" class="btn">Explore Collection</a>
+</section>
+
+<!-- ANTIQUE LISTING -->
+<section id="listing">
+    <h2>Antique Collection</h2>
+
+    <div class="filters">
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="art">Art & Paintings</option>
+            <option value="jewelry">Jewelry</option>
+            <option value="books">Rare Books</option>
+        </select>
+
+        <select id="priceFilter">
+            <option value="all">All Prices</option>
+            <option value="low">Below ₹3,000</option>
+            <option value="high">₹3,000 and Above</option>
+        </select>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <div class="art">🏺</div>
+            <h3>Vintage Ceramic Vase</h3>
+            <p>Category: Art</p>
+            <p>Starting Bid: ₹2,000</p>
+            <button onclick="placeBid('Vintage Ceramic Vase', 2000)">
+                Place Bid
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="art">🕰️</div>
+            <h3>Antique Clock</h3>
+            <p>Category: Art</p>
+            <p>Starting Bid: ₹3,500</p>
+            <button onclick="placeBid('Antique Clock', 3500)">
+                Place Bid
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="art">🖼️</div>
+            <h3>Vintage Painting</h3>
+            <p>Category: Art</p>
+            <p>Starting Bid: ₹2,500</p>
+            <button onclick="placeBid('Vintage Painting', 2500)">
+                Place Bid
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="art">💍</div>
+            <h3>Antique Ring</h3>
+            <p>Category: Jewelry</p>
+            <p>Starting Bid: ₹4,500</p>
+            <button onclick="placeBid('Antique Ring', 4500)">
+                Place Bid
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="art">📚</div>
+            <h3>Rare History Book</h3>
+            <p>Category: Books</p>
+            <p>Starting Bid: ₹2,000</p>
+            <button onclick="placeBid('Rare History Book', 2000)">
+                Place Bid
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ANTIQUE DETAIL -->
+<section id="details">
+    <h2>Antique Details</h2>
+    <div class="product">
+        <div class="art">🏺</div>
+        <h3>Vintage Ceramic Vase</h3>
+        <p>Age: Approximately 100 Years</p>
+        <p>Origin: Traditional Collection</p>
+        <p>Condition: Good</p>
+        <p>A beautiful vintage collectible item.</p>
+    </div>
+</section>
+
+<!-- EXPERT VALUATION -->
+<section id="valuation">
+    <h2>Expert Valuation</h2>
+    <p>Get an estimated demo value for your antique.</p>
+
+    <input type="text" id="itemName"
+        placeholder="Enter Antique Name">
+
+    <input type="number" id="itemAge"
+        placeholder="Enter Age in Years">
+
+    <select id="itemCondition">
+        <option value="">Select Condition</option>
+        <option value="excellent">Excellent</option>
+        <option value="good">Good</option>
+        <option value="fair">Fair</option>
+    </select>
+
+    <button onclick="getValuation()">Get Valuation</button>
+    <p id="valuationResult"></p>
+</section>
+
+<!-- LIVE BIDDING -->
+<section id="bidding">
+    <h2>Live Bidding</h2>
+    <p>Participate in our demo antique auctions.</p>
+    <div class="product">
+        <h3>Vintage Ceramic Vase</h3>
+        <p>Starting Price: ₹2,000</p>
+        <button onclick="placeBid('Vintage Ceramic Vase', 2000)">
+            Bid Now
+        </button>
+    </div>
+</section>
+
+<!-- COLLECTOR DASHBOARD -->
+<section id="collector">
+    <h2>Collector Dashboard</h2>
+    <p>Welcome to your collector dashboard.</p>
+    <div class="product">
+        <h3>My Watchlist</h3>
+        <p id="watchlist">No items in watchlist.</p>
+        <button onclick="addWatchlist()">Add Vase to Watchlist</button>
+    </div>
+    <div class="product">
+        <h3>My Bidding History</h3>
+        <p id="bidHistory">No bids placed yet.</p>
+    </div>
+</section>
+
+<!-- SELLER DASHBOARD -->
+<section id="seller">
+    <h2>Seller Dashboard</h2>
+
+    <input type="text" id="sellerItem"
+        placeholder="Antique Item Name">
+
+    <input type="number" id="sellerPrice"
+        placeholder="Starting Price">
+
+    <button onclick="addAntique()">Add Antique</button>
+
+    <p id="sellerResult"></p>
+</section>
+
+<!-- AUTHENTICITY VERIFICATION -->
+<section id="authenticity">
+    <h2>Authenticity Verification</h2>
+    <p>Check demo verification details.</p>
+
+    <input type="text" id="certificateId"
+        placeholder="Enter Certificate ID">
+
+    <button onclick="verifyCertificate()">Verify</button>
+
+    <p id="verificationResult"></p>
+</section>
+
+<!-- ABOUT US -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        We bring collectors and antique lovers together
+        to discover unique vintage treasures.
+        Our platform provides a simple way to explore
+        antique collections and participate in auctions.
+    </p>
+</section>
+
+<!-- LOGIN / REGISTER -->
+<section id="login">
+    <h2>Login / Register</h2>
+
+    <input type="text" id="username"
+        placeholder="Enter your name">
+
+    <button onclick="loginUser()">Login</button>
+
+    <p id="message"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Antique Auction Platform</p>
+    <p>Discover | Collect | Bid</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

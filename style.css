@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #F5EDE6;
+    color: #2D1B12;
+}
+
+header {
+    background: #2D1B12;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #D4A574;
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #D4A574;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(135deg, #8B6B4A, #2D1B12);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    margin-bottom: 28px;
+    font-size: 18px;
+}
+
+.btn,
+button {
+    display: inline-block;
+    background: #D4A574;
+    color: #2D1B12;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 4px;
+}
+
+button:hover,
+.btn:hover {
+    background: #B98A56;
+}
+
+section {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+section h2 {
+    color: #8B6B4A;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.product {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.product h3 {
+    margin: 12px 0;
+}
+
+.product p {
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.art {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.filters {
+    margin: 20px;
+}
+
+input,
+select {
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid #8B6B4A;
+    border-radius: 5px;
+    background: white;
+    max-width: 100%;
+}
+
+#about p {
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+#valuationResult,
+#sellerResult,
+#verificationResult,
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #8B6B4A;
+}
+
+footer {
+    background: #2D1B12;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+}
